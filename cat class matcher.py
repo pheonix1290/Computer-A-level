@@ -37,7 +37,7 @@ class Cat:
         self.hunger = 8             # stores the health level of the cat 
         self.energy = 8             # stores the energy level of cat
         self.fufillment = 8          # stores  the fufillment of cat 
-        self.current_action = "sleeping" # states the current action the cat is doing
+        self.current_action = self.check_current_action() # states the current action the cat is doing
         
         self.current_mood = self.calculate_mood()   # states the current emotion cat feeling
 #-----------------------------------------
@@ -82,10 +82,37 @@ class Cat:
          self.social = max(0, self.social - social_drop) 
          
     def check_current_action(self):
+        self.pass_time()
         hunger = self.hunger
         energy = self.energy
-        lowest_stat = min(self.hunger, self.social, self.fufillment, self.energy,)
-           
+        fufillment = self.fufillment
+        social = self.social
+        
+        traits = self.trait
+        
+        if hunger < 3 :
+            if any(t in ["greedy", "spolit","grumpy" ] for t in traits) :
+                return "actively throwing a tantrump becausing they very hungry and demand they need to be fed"
+            elif any(t in ["generous" , "affectionate" , "shy"] for t in traits):
+                return "purring and walking around the food bowl, hoping food will finally come"
+            elif any(t in ["energetic" , "adventerous" , "playful" ] for t in traits):
+                return "might be playing classic tom and jerry with a mouse \n  who was unlucky to be their source of enetrtainment \n as {self.name} like to play a little with their food before a nice feast "
+            else:
+                return "took the inicative to spy on the daycare workers adnd watch where they keep cat food, and pulled up their nijia and sleath skills to  get food from top shelf" 
+        elif hunger >= 3 or hunger < 6:
+            if any(t in ["greedy" , "spolit" , "grump"] for t in traits):
+                return "making other cat's lives a living hell, as they felt like being a bully today"
+            elif any(t in ["generous" , "affectionate", "shy"] for t in traits):
+                return "always loved by everyone, {self.name} is currently trying to make anothes cats day or might be in a corner trying preserve somenergy as they slowly reach low"
+            elif any(t in ["energetic" , "adventerous" , "playful"] for t in traits ):
+                return "currently playing whose going be the last to get hungry. \n (NOTE : they actually just trying burn more energy )"     
+            else:
+                return "currently learning cat yoga and they learnt true happiness is in the belly"
+        else:  
+            return "is to full to do anything right now, check back later"
+        
+     
+ 
     # This tells you about the cats profile or background
     def identity(self):
         return f"Meow ! My name is {self.name} , I am a { self.breed} and my owner is {self.owner}. I am {self.age} years old."
